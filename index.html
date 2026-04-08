@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>yazzstore - Top Up Game</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+    <!-- Header - UNCHANGED -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-gamepad"></i>
+                <span>YazzStore</span>
+            </div>
+            <nav class="nav-menu">
+               <nav class="nav-menu">
+                <a href="#" class="nav-link active" onclick="showHome()">Beranda</a>
+                <a href="#" class="nav-link">Promo</a>
+                <a href="#" class="nav-link">Bantuan</a>
+            </nav>
+            
+            <div class="header-actions">
+    <a href="#" class="btn-login" onclick="bukaLogin(); return false;">Masuk</a>
+    <a href="#" class="btn-register" onclick="bukaRegister(); return false;">Daftar</a>
+</div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content - Multi Pages -->
+    <main class="main-pages">
+        <!-- Home Page -->
+        <div id="homePage" class="page current-page">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-content">
+                    <h1>Top Up Game</h1>
+                    <p>Proses Cepat, Aman, dan Terpercaya</p>
+                </div>
+            </section>
+
+            <!-- Game Selection -->
+            <section class="game-section">
+                <div class="section-container">
+                    <h2 class="section-title">Pilih Game Favoritmu</h2>
+                    <div class="search-container" style="text-align: center; margin-bottom: 30px;">
+                        <input type="text" id="searchGame" placeholder="Cari game (cth: Mobile Legends, Free Fire)..." onkeyup="cariGame()"
+                            style="padding: 15px 25px; width: 85%; max-width: 500px; border-radius: 30px; border: 2px solid var(--primary-color); font-size: 16px; outline: none; box-shadow: var(--shadow); transition: all 0.3s ease;">
+                    </div>
+                    <div class="game-grid">
+    <div class="game-card" data-game="ml" onclick="showGame('ml')">
+        <div class="game-icon">
+            <img src="images/games/ml.png" alt="Mobile Legends" width="48" height="48">
+        </div>
+        <div class="game-info">
+            <h3>Mobile Legends</h3>
+            <p>Diamond & WDP Instan</p>
+        </div>
+    </div>
+
+    <div class="game-card" data-game="ff" onclick="showGame('ff')">
+        <div class="game-icon">
+            <img src="images/games/ff.png" alt="Free Fire" width="48" height="48">
+        </div>
+        <div class="game-info">
+            <h3>Free Fire</h3>
+            <p>Diamond & Skin Murah</p>
+        </div>
+    </div>
+
+    <div class="game-card" data-game="pubg" onclick="showGame('pubg')">
+        <div class="game-icon">
+            <img src="images/games/pubg.png" alt="PUBG Mobile" width="48" height="48">
+        </div>
+        <div class="game-info">
+            <h3>PUBG Mobile</h3>
+            <p>UC & Skin Terlengkap</p>
+        </div>
+    </div>
+
+    <div class="game-card" data-game="genshin" onclick="showGame('genshin')">
+        <div class="game-icon">
+            <img src="images/games/genshin.png" alt="Genshin Impact" width="48" height="48">
+        </div>
+        <div class="game-info">
+            <h3>Genshin Impact</h3>
+            <p>Genesis Crystal & Top Up</p>
+        </div>
+    </div>
+
+    <div class="game-card" data-game="hok" onclick="showGame('hok')">
+        <div class="game-icon">
+            <img src="images/games/hok.png" alt="Honor of Kings" width="48" height="48">
+        </div>
+        <div class="game-info">
+            <h3>Honor of Kings</h3>
+            <p>Star Stones Instan</p>
+        </div>
+    </div>
+
+    <div class="game-card" data-game="aov" onclick="showGame('aov')">
+        <div class="game-icon">
+            <img src="images/games/aov.png" alt="Arena of Valor" width="48" height="48">
+        </div>
+        <div class="game-info">
+            <h3>Arena of Valor</h3>
+            <p>Gems & Skin Murah</p>
+        </div>
+    </div>
+
+    <div class="game-card" data-game="valorant" onclick="showGame('valorant')">
+        <div class="game-icon">
+            <img src="images/games/valorant.png" alt="Valorant" width="48" height="48">
+        </div>
+        <div class="game-info">
+            <h3>Valorant</h3>
+            <p>VP Points Terlengkap</p>
+        </div>
+    </div>
+
+    <div class="game-card" data-game="bloodstrike" onclick="showGame('bloodstrike')">
+        <div class="game-icon">
+            <img src="images/games/bloodstrike.png" alt="Blood Strike" width="48" height="48">
+        </div>
+        <div class="game-info">
+            <h3>Blood Strike</h3>
+            <p>Gold & Weapon Skin</p>
+        </div>
+    </div>
+
+    <div class="game-card" data-game="codm" onclick="showGame('codm')">
+        <div class="game-icon">
+            <img src="images/games/codm.png" alt="Call of Duty Mobile" width="48" height="48">
+        </div>
+        <div class="game-info">
+            <h3>Call of Duty Mobile</h3>
+            <p>CP & Battle Pass</p>
+        </div>
+    </div>
+
+    <div class="game-card" data-game="delta" onclick="showGame('delta')">
+        <div class="game-icon">
+            <img src="images/games/delta.png" alt="Garena Delta Force" width="48" height="48">
+        </div>
+        <div class="game-info">
+            <h3>Garena Delta Force</h3>
+            <p>Diamonds Premium</p>
+        </div>
+    </div>
+
+    <div class="game-card" data-game="hsr" onclick="showGame('hsr')">
+        <div class="game-icon">
+            <img src="images/games/hsr.png" alt="Honkai Star Rail" width="48" height="48">
+        </div>
+        <div class="game-info">
+            <h3>Honkai Star Rail</h3>
+            <p>Stellar Jade Instan</p>
+        </div>
+    </div>
+
+    <div class="game-card" data-game="fc" onclick="showGame('fc')">
+        <div class="game-icon">
+            <img src="images/games/fc.png" alt="FC Mobile" width="48" height="48">
+        </div>
+        <div class="game-info">
+            <h3>FC Mobile</h3>
+            <p>FC Points Murah</p>
+        </div>
+    </div>
+</div>
+                </div>
+            </section>
+
+            <!-- Promo Banner on Home -->
+            <section class="promo-section">
+                <div class="section-container">
+                    <div class="promo-banner">
+                        <div class="promo-content">
+                            <span class="promo-tag">SPECIAL PROMO</span>
+                            <h2>Diskon 20% Semua Top Up</h2>
+                            <p>Minimal pembelian Rp10.000 di semua game</p>
+                            <a href="#" class="btn-promo" onclick="alert('Kode promo: YAZZ20\\nDiskon 20% semua game!')">Claim Sekarang</a>
+                        </div>
+                        <div class="promo-image">
+                            <i class="fas fa-gift"></i>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features on Home -->
+            <section class="features-section">
+                <div class="section-container">
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <h3>Proses Instan</h3>
+                            <p>Item masuk dalam 1-5 menit</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h3>Aman Terpercaya</h3>
+                            <p>Transaksi 100% aman</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-headset"></i>
+                            </div>
+                            <h3>CS 24/7</h3>
+                            <p>Siap bantu kapan saja</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-percent"></i>
+                            </div>
+                            <h3>Harga Termurah</h3>
+                            <p>Price beat guarantee</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Mobile Legends Page -->
+        <div id="gameDetailPage" class="page game-page" style="display: none;">
+            <div class="section-container">
+                <div class="page-header">
+                    <button class="back-btn" onclick="showHome()">
+                        <i class="fas fa-arrow-left"></i> Kembali
+                    </button>
+                    <h1>
+                        <i id="dynamicGameIcon" class="fas fa-gamepad" style="font-size: 32px; margin-right: 10px;"></i> 
+                        <span id="dynamicGameTitle">Nama Game</span>
+                    </h1>
+                </div>
+
+                <div class="game-product-section">
+                    <h2 class="section-title">Masukkan Data Akun</h2>
+                    
+                    <div class="account-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label id="labelInput1">User ID / Player ID</label>
+                                <input type="text" id="dynamicInput1" placeholder="Masukkan ID" required>
+                            </div>
+                            <div class="form-group" id="groupInput2">
+                                <label id="labelInput2">Zone ID / Server</label>
+                                <input type="text" id="dynamicInput2" placeholder="Masukkan Zone/Server" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2 class="section-title" style="margin-top: 30px;">Pilih Nominal</h2>
+                    <div class="product-grid" id="dynamicPrimaryGrid">
+                        </div>
+
+                    <div id="wdpSection" style="display: none;">
+                        <h2 class="section-title" style="margin-top: 40px;">Weekly / Monthly Pass</h2>
+                        <div class="product-grid" id="dynamicSecondaryGrid">
+                            </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+                    <!-- Diamond Grid - MOVED HERE -->
+                    <div class="product-grid" id="mlDiamondGrid">
+                        <!-- Products will be populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Free Fire Page -->
+        <div id="ffPage" class="page game-page" style="display: none;">
+            <div class="section-container">
+                <div class="page-header">
+                    <button class="back-btn" onclick="showHome()">
+                        <i class="fas fa-arrow-left"></i> Kembali
+                    </button>
+                    <h1><img src="images/games/ff.png" alt="Free Fire" width="40" height="40"> Free Fire</h1>
+                </div>
+
+                <div class="game-product-section">
+                    <h2 class="section-title">Pilih Nominal Diamond</h2>
+                    
+                    <div class="account-form" id="ffAccountForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Player ID</label>
+                                <input type="text" id="ffUserId" placeholder="Contoh: 123456789" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Server</label>
+                                <input type="text" id="ffZoneId" placeholder="Contoh: Indonesia" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-grid" id="ffDiamondGrid">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <h2 class="section-title" style="margin-top: 40px;">Weekly Top Up</h2>
+                    <div class="product-grid" id="ffWdpGrid">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PUBG Page -->
+        <div id="pubgPage" class="page game-page" style="display: none;">
+            <div class="section-container">
+                <div class="page-header">
+                    <button class="back-btn" onclick="showHome()">
+                        <i class="fas fa-arrow-left"></i> Kembali
+                    </button>
+                    <h1><img src="images/games/pubg.png" alt="PUBG Mobile" width="40" height="40"> PUBG Mobile</h1>
+                </div>
+
+                <div class="game-product-section">
+                    <h2 class="section-title">Pilih Nominal UC</h2>
+                    
+                    <div class="account-form" id="pubgAccountForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Player ID</label>
+                                <input type="text" id="pubgUserId" placeholder="Contoh: 12345678" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Character ID</label>
+                                <input type="text" id="pubgZoneId" placeholder="Contoh: guest" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-grid" id="pubgUcGrid">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Genshin Page -->
+        <div id="genshinPage" class="page game-page" style="display: none;">
+            <div class="section-container">
+                <div class="page-header">
+                    <button class="back-btn" onclick="showHome()">
+                        <i class="fas fa-arrow-left"></i> Kembali
+                    </button>
+                    <h1><i class="fas fa-chess"></i> Genshin Impact</h1>
+                </div>
+
+                <div class="game-product-section">
+                    <h2 class="section-title">Genesis Crystals</h2>
+                    
+                    <div class="account-form" id="genshinAccountForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>UID</label>
+                                <input type="text" id="genshinUserId" placeholder="Contoh: 700123456" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Server</label>
+                                <input type="text" id="genshinZoneId" placeholder="Contoh: Asia" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-grid" id="genshinCrystalGrid">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        <!-- 6 NEW GAME PAGES -->
+        <!-- Honor of Kings Page -->
+        <div id="hokPage" class="page game-page" style="display: none;">
+            <div class="section-container">
+                <div class="page-header">
+                    <button class="back-btn" onclick="showHome()">
+                        <i class="fas fa-arrow-left"></i> Kembali
+                    </button>
+                    <h1><img src="images/games/hok.png" alt="Honor of Kings" width="40" height="40"> Honor of Kings</h1>
+                </div>
+                <div class="game-product-section">
+                    <h2 class="section-title">Pilih Star Stones</h2>
+                    <div class="account-form" id="hokAccountForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>User ID</label>
+                                <input type="text" id="hokUserId" placeholder="Contoh: 12345678" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Zone ID</label>
+                                <input type="text" id="hokZoneId" placeholder="Contoh: 1" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-grid" id="hokStonesGrid">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Arena of Valor Page -->
+        <div id="aovPage" class="page game-page" style="display: none;">
+            <div class="section-container">
+                <div class="page-header">
+                    <button class="back-btn" onclick="showHome()">
+                        <i class="fas fa-arrow-left"></i> Kembali
+                    </button>
+                    <h1><i class="fas fa-sword"></i> Arena of Valor</h1>
+                </div>
+                <div class="game-product-section">
+                    <h2 class="section-title">Pilih Gems</h2>
+                    <div class="account-form" id="aovAccountForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>User ID</label>
+                                <input type="text" id="aovUserId" placeholder="Contoh: 123456789" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Server</label>
+                                <input type="text" id="aovZoneId" placeholder="Contoh: Global" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-grid" id="aovGemsGrid">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Valorant Page -->
+        <div id="valorantPage" class="page game-page" style="display: none;">
+            <div class="section-container">
+                <div class="page-header">
+                    <button class="back-btn" onclick="showHome()">
+                        <i class="fas fa-arrow-left"></i> Kembali
+                    </button>
+                    <h1><i class="fas fa-bullseye"></i> Valorant</h1>
+                </div>
+                <div class="game-product-section">
+                    <h2 class="section-title">Pilih VP Points</h2>
+                    <div class="account-form" id="valorantAccountForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Player ID</label>
+                                <input type="text" id="valorantUserId" placeholder="Contoh: riot#1234" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Region</label>
+                                <input type="text" id="valorantZoneId" placeholder="Contoh: id" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-grid" id="valorantVpGrid">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BloodStrike Page -->
+        <div id="bloodstrikePage" class="page game-page" style="display: none;">
+            <div class="section-container">
+                <div class="page-header">
+                    <button class="back-btn" onclick="showHome()">
+                        <i class="fas fa-arrow-left"></i> Kembali
+                    </button>
+                    <h1><i class="fas fa-fire"></i> Blood Strike</h1>
+                </div>
+                <div class="game-product-section">
+                    <h2 class="section-title">Pilih Gold</h2>
+                    <div class="account-form" id="bloodstrikeAccountForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Player ID</label>
+                                <input type="text" id="bloodstrikeUserId" placeholder="Contoh: 12345678" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Server</label>
+                                <input type="text" id="bloodstrikeZoneId" placeholder="Contoh: Indonesia" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-grid" id="bloodstrikeGoldGrid">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- COD Mobile Page -->
+        <!-- NEW GAMES PAGES -->
+        <!-- Honkai Star Rail Page -->
+        <div id="hsrPage" class="page game-page" style="display: none;">
+            <div class="section-container">
+                <div class="page-header">
+                    <button class="back-btn" onclick="showHome()">
+                        <i class="fas fa-arrow-left"></i> Kembali
+                    </button>
+                    <h1><img src="images/games/hsr.png" alt="Honkai Star Rail" width="40" height="40"> Honkai Star Rail</h1>
+                </div>
+                <div class="game-product-section">
+                    <h2 class="section-title">Pilih Stellar Jade</h2>
+                    <div class="account-form" id="hsrAccountForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>UID</label>
+                                <input type="text" id="hsrUserId" placeholder="Contoh: 800123456" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Server</label>
+                                <input type="text" id="hsrZoneId" placeholder="Contoh: Asia" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-grid" id="hsrJadesGrid">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FC Mobile Page -->
+        <div id="fcPage" class="page game-page" style="display: none;">
+            <div class="section-container">
+                <div class="page-header">
+                    <button class="back-btn" onclick="showHome()">
+                        <i class="fas fa-arrow-left"></i> Kembali
+                    </button>
+                    <h1><img src="images/games/fc.png" alt="FC Mobile" width="40" height="40"> FC Mobile</h1>
+                </div>
+                <div class="game-product-section">
+                    <h2 class="section-title">Pilih FC Points</h2>
+                    <div class="account-form" id="fcAccountForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>EA ID</label>
+                                <input type="text" id="fcUserId" placeholder="Contoh: yourname#1234" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Server</label>
+                                <input type="text" id="fcZoneId" placeholder="Contoh: Global" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-grid" id="fcPointsGrid">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="codmPage" class="page game-page" style="display: none;">
+            <div class="section-container">
+                <div class="page-header">
+                    <button class="back-btn" onclick="showHome()">
+                        <i class="fas fa-arrow-left"></i> Kembali
+                    </button>
+                    <h1><i class="fas fa-skull-crossbones"></i> Call of Duty Mobile</h1>
+                </div>
+                <div class="game-product-section">
+                    <h2 class="section-title">Pilih CP</h2>
+                    <div class="account-form" id="codmAccountForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Player ID</label>
+                                <input type="text" id="codmUserId" placeholder="Contoh: 123456789" required>
+                                </div>
+                        </div>
+                    </div>
+                    <div class="product-grid" id="codmCpGrid"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Payment Page - UNCHANGED but update back btn -->
+    <section id="paymentPage" class="payment-page" style="display: none;">
+        <div class="payment-container">
+            <div class="payment-header">
+                <button class="back-btn" onclick="showCurrentGame()">
+                    <i class="fas fa-arrow-left"></i> Kembali
+                </button>
+                <h1><i class="fas fa-shopping-cart"></i> Pembayaran</h1>
+            </div>
+
+            <div class="payment-content">
+                <div class="payment-card order-summary">
+                    <h2><i class="fas fa-receipt"></i> Ringkasan Pesanan</h2>
+                    <div class="order-details">
+                        <div class="order-row">
+                            <span>Game</span>
+                            <span id="paymentGame">-</span>
+                        </div>
+                        <div class="order-row">
+                            <span>User ID</span>
+                            <span id="paymentUserId">-</span>
+                        </div>
+                        <div class="order-row">
+                            <span>Zone/Server</span>
+                            <span id="paymentZoneId">-</span>
+                        </div>
+                        <div class="order-row">
+                            <span>Produk</span>
+                            <span id="paymentProduct">-</span>
+                        </div>
+                        <div class="order-row total">
+                            <span>Total Pembayaran</span>
+                            <span id="paymentTotal">Rp 0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- [ALL payment methods - UNCHANGED] -->
+                <div class="payment-card payment-methods">
+                    <h2><i class="fas fa-credit-card"></i> Metode Pembayaran</h2>
+                    
+                    <!-- E-Wallet -->
+                    <div class="payment-group">
+                        <h3>E-Wallet</h3>
+                        <div class="payment-options">
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="gopay" checked>
+                                <div class="option-content">
+                                    <i class="fas fa-wallet"></i>
+                                    <span>GoPay</span>
+                                </div>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="ovo">
+                                <div class="option-content">
+                                    <i class="fas fa-mobile-alt"></i>
+                                    <span>OVO</span>
+                                </div>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="dana">
+                                <div class="option-content">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                    <span>Dana</span>
+                                </div>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="qris">
+                                <div class="option-content">
+                                    <i class="fas fa-qrcode"></i>
+                                    <span>QRIS (Semua E-Wallet)</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Virtual Account -->
+                    <div class="payment-group">
+                        <h3>Virtual Account</h3>
+                        <div class="payment-options">
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="bca">
+                                <div class="option-content">
+                                    <i class="fas fa-university"></i>
+                                    <span> BCA Virtual Account</span>
+                                </div>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="mandiri">
+                                <div class="option-content">
+                                    <i class="fas fa-university"></i>
+                                    <span>Mandiri Virtual Account</span>
+                                </div>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="bni">
+                                <div class="option-content">
+                                    <i class="fas fa-university"></i>
+                                    <span>BNI Virtual Account</span>
+                                </div>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="bri">
+                                <div class="option-content">
+                                    <i class="fas fa-university"></i>
+                                    <span>BRI Virtual Account</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Retail -->
+                    <div class="payment-group">
+                        <h3>Retail</h3>
+                        <div class="payment-options">
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="alfamart">
+                                <div class="option-content">
+                                    <i class="fas fa-store"></i>
+                                    <span>Alfamart</span>
+                                </div>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="indomaret">
+                                <div class="option-content">
+                                    <i class="fas fa-store"></i>
+                                    <span>Indomaret</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="payment-card payment-instructions">
+                    <h2><i class="fas fa-info-circle"></i> Petunjuk Pembayaran</h2>
+                    <div id="instructionContent" class="instruction-content">
+                        <!-- Dynamic -->
+                    </div>
+                </div>
+
+                <button class="btn-confirm-payment" onclick="confirmPayment()">
+                    <i class="fas fa-check-circle"></i> Konfirmasi Pembayaran
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Page - UNCHANGED -->
+    <section id="successPage" class="success-page" style="display: none;">
+        <!-- [UNCHANGED success content] -->
+        <div class="success-container">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h1>Pesanan Berhasil!</h1>
+            <p class="success-message">Terima kasih telah melakukan pembayaran. Pesanan Anda akan diproses dalam 1-5 menit.</p>
+            
+            <div class="success-details">
+                <div class="detail-row">
+                    <span>Nomor Pesanan:</span>
+                    <span id="orderNumber">-</span>
+                </div>
+                <div class="detail-row">
+                    <span>Game:</span>
+                    <span id="successGame">-</span>
+                </div>
+                <div class="detail-row">
+                    <span>Produk:</span>
+                    <span id="successProduct">-</span>
+                </div>
+                <div class="detail-row">
+                    <span>Total:</span>
+                    <span id="successTotal">-</span>
+                </div>
+                <div class="detail-row">
+                    <span>Metode Pembayaran:</span>
+                    <span id="successPayment">-</span>
+                </div>
+            </div>
+
+            <div class="success-actions">
+                <button class="btn-primary" onclick="showHome()">
+                    <i class="fas fa-home"></i> Kembali ke Beranda
+                </button>
+                <button class="btn-secondary" onclick="contactCS()">
+                    <i class="fab fa-whatsapp"></i> Hubungi CS
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+<div id="kotakLogin" class="modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 9999; align-items: center; justify-content: center;">
+        <div class="modal-content" style="background: #1a1a2e; padding: 30px; border-radius: 15px; width: 90%; max-width: 400px; position: relative;">
+            <span onclick="tutupLogin()" style="position: absolute; top: 15px; right: 20px; font-size: 24px; cursor: pointer; color: white;">&times;</span>
+            <h2 style="color: white; margin-bottom: 20px;">Masuk ke YazzStore</h2>
+            <form onsubmit="prosesLogin(event)">
+                <div style="margin-bottom: 15px;">
+                    <label style="color: white; display: block; margin-bottom: 5px;">Email</label>
+                    <input type="email" id="inputEmailLogin" style="width: 100%; padding: 10px; border-radius: 8px;" required>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="color: white; display: block; margin-bottom: 5px;">Password</label>
+                    <input type="password" id="inputPassLogin" style="width: 100%; padding: 10px; border-radius: 8px;" required>
+                </div>
+                <button type="submit" style="width: 100%; padding: 12px; background: #6C5CE7; color: white; border: none; border-radius: 8px; cursor: pointer;">Masuk</button>
+            </form>
+            <p style="color: white; text-align: center; margin-top: 20px;">Belum punya akun? <a href="#" onclick="tukarKeRegister()" style="color: #00CEC9;">Daftar di sini</a></p>
+        </div>
+    </div>
+
+    <div id="kotakRegister" class="modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 9999; align-items: center; justify-content: center;">
+        <div class="modal-content" style="background: #1a1a2e; padding: 30px; border-radius: 15px; width: 90%; max-width: 400px; position: relative;">
+            <span onclick="tutupRegister()" style="position: absolute; top: 15px; right: 20px; font-size: 24px; cursor: pointer; color: white;">&times;</span>
+            <h2 style="color: white; margin-bottom: 20px;">Daftar Akun Baru</h2>
+            <form onsubmit="prosesRegister(event)">
+                <div style="margin-bottom: 15px;">
+                    <label style="color: white; display: block; margin-bottom: 5px;">Nama Lengkap</label>
+                    <input type="text" id="inputNamaReg" style="width: 100%; padding: 10px; border-radius: 8px;" required>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="color: white; display: block; margin-bottom: 5px;">Email</label>
+                    <input type="email" id="inputEmailReg" style="width: 100%; padding: 10px; border-radius: 8px;" required>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="color: white; display: block; margin-bottom: 5px;">Password</label>
+                    <input type="password" id="inputPassReg" style="width: 100%; padding: 10px; border-radius: 8px;" required>
+                </div>
+                <button type="submit" style="width: 100%; padding: 12px; background: #6C5CE7; color: white; border: none; border-radius: 8px; cursor: pointer;">Daftar</button>
+            </form>
+            <p style="color: white; text-align: center; margin-top: 20px;">Sudah punya akun? <a href="#" onclick="tukarKeLogin()" style="color: #00CEC9;">Masuk di sini</a></p>
+        </div>
+    </div>
+
+    <script>
+        document.body.appendChild(document.getElementById('kotakLogin'));
+        document.body.appendChild(document.getElementById('kotakRegister'));
+        function bukaLogin() { document.getElementById('kotakLogin').style.display = 'flex'; }
+        function tutupLogin() { document.getElementById('kotakLogin').style.display = 'none'; }
+        // Fungsi Buka Tutup
+        function bukaLogin() { document.getElementById('kotakLogin').style.display = 'flex'; }
+        function tutupLogin() { document.getElementById('kotakLogin').style.display = 'none'; }
+        function bukaRegister() { document.getElementById('kotakRegister').style.display = 'flex'; }
+        function tutupRegister() { document.getElementById('kotakRegister').style.display = 'none'; }
+        
+        function tukarKeRegister() { tutupLogin(); bukaRegister(); }
+        function tukarKeLogin() { tutupRegister(); bukaLogin(); }
+
+        // Fungsi Daftar
+        function prosesRegister(e) {
+            e.preventDefault();
+            const nama = document.getElementById('inputNamaReg').value;
+            const email = document.getElementById('inputEmailReg').value;
+            const pass = document.getElementById('inputPassReg').value;
+            
+            let users = JSON.parse(localStorage.getItem('yazzStoreUsers')) || [];
+            if(users.find(u => u.email === email)) {
+                alert("Email sudah terdaftar!"); return;
+            }
+            users.push({ name: nama, email: email, password: pass });
+            localStorage.setItem('yazzStoreUsers', JSON.stringify(users));
+            alert("Berhasil daftar! Silakan masuk.");
+            tukarKeLogin();
+        }
+
+        // Fungsi Masuk
+        function prosesLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('inputEmailLogin').value;
+            const pass = document.getElementById('inputPassLogin').value;
+            
+            let users = JSON.parse(localStorage.getItem('yazzStoreUsers')) || [];
+            let user = users.find(u => u.email === email && u.password === pass);
+            
+            if(user) {
+                alert("Selamat datang, " + user.name + "!");
+                localStorage.setItem('loggedInUser', JSON.stringify(user));
+                location.reload(); // Refresh untuk mengubah tombol header
+            } else {
+                alert("Email atau password salah!");
+            }
+        }
+
+        // Cek Login Saat Halaman Dimuat
+        window.onload = function() {
+            let user = JSON.parse(localStorage.getItem('loggedInUser'));
+            if(user) {
+                let header = document.querySelector('.header-actions');
+                if(header) {
+                    header.innerHTML = `
+                        <div style="color: white; font-weight: bold; display: flex; align-items: center; gap: 10px;">
+                            <span>Halo, ${user.name}</span>
+                            <button onclick="keluarAkun()" style="background: red; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer;">Keluar</button>
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        // Fungsi Keluar
+        function keluarAkun() {
+            if(confirm("Yakin ingin keluar?")) {
+                localStorage.removeItem('loggedInUser');
+                location.reload();
+            }
+        }
+    </script>
+<a href="https://wa.me/6281234567890?text=Halo%20Admin%20YazzStore,%20saya%20butuh%20bantuan." class="float-wa" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+<div id="paymentPage" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 90%; max-width: 450px; padding: 25px; background: white; border-radius: 15px; box-shadow: 0 20px 50px rgba(0,0,0,0.3); z-index: 9999; box-sizing: border-box;">
+    <h2 style="color: #6C5CE7; text-align: center; margin-bottom: 20px;">Pilih Metode Pembayaran</h2>
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+        <label style="border: 2px solid #f1f2f6; padding: 15px; border-radius: 12px; cursor: pointer; display: flex; justify-content: space-between;">
+            <strong>GoPay</strong> <input type="radio" name="payment" value="gopay">
+        </label>
+        <label style="border: 2px solid #f1f2f6; padding: 15px; border-radius: 12px; cursor: pointer; display: flex; justify-content: space-between;">
+            <strong>OVO</strong> <input type="radio" name="payment" value="ovo">
+        </label>
+        <label style="border: 2px solid #f1f2f6; padding: 15px; border-radius: 12px; cursor: pointer; display: flex; justify-content: space-between;">
+            <strong>QRIS</strong> <input type="radio" name="payment" value="qris">
+        </label>
+    </div>
+    <div style="display: flex; gap: 15px; margin-top: 30px;">
+        <button onclick="location.reload()" style="flex: 1; padding: 15px; border: none; background: #ff4757; color: white; border-radius: 10px; font-weight: bold; cursor: pointer;">Batal</button>
+        <button onclick="confirmPayment()" style="flex: 1; padding: 15px; border: none; background: #6C5CE7; color: white; border-radius: 10px; font-weight: bold; cursor: pointer;">Bayar Sekarang</button>
+    </div>
+</div>
+
+<div id="successPage" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 90%; max-width: 450px; padding: 25px; background: white; border-radius: 15px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.3); z-index: 9999; box-sizing: border-box;">
+    <h2 style="color: #2ecc71;">Transaksi Berhasil!</h2>
+    <div style="background: #f8f9fa; border: 1px dashed #6C5CE7; border-radius: 12px; padding: 20px; text-align: left; margin: 20px 0;">
+        <p><strong>No. Pesanan:</strong> <span id="orderNumber">-</span></p>
+        <p><strong>Game:</strong> <span id="successGame">-</span></p>
+        <p><strong>Item:</strong> <span id="successProduct">-</span></p>
+        <p><strong>Metode:</strong> <span id="successPayment">-</span></p>
+        <p><strong>Total:</strong> <span id="successTotal">-</span></p>
+    </div>
+    <button onclick="location.reload()" style="width: 100%; padding: 16px; border: none; background: #6C5CE7; color: white; border-radius: 10px; font-weight: bold; cursor: pointer;">Kembali ke Beranda</button>
+</div>
+    
+<div class="mobile-bottom-nav">
+        <a href="#" class="nav-item active" onclick="showHome(); return false;">
+            <i class="fas fa-home"></i>
+            <span>Beranda</span>
+        </a>
+        <a href="#" class="nav-item" onclick="lihatRiwayat(); return false;">
+            <i class="fas fa-receipt"></i>
+            <span>Riwayat</span>
+        </a>
+        <a href="https://wa.me/6285223892873" class="nav-item" target="_blank">
+            <i class="fas fa-headset"></i>
+            <span>Bantuan</span>
+        </a>
+        <a href="#" class="nav-item" onclick="bukaLogin(); return false;">
+            <i class="fas fa-user"></i>
+            <span>Akun</span>
+        </a>
+    </div>
+</body>
+</html>

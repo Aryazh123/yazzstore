@@ -1,0 +1,2606 @@
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+*:focus {
+    outline: none;
+}
+
+*:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+::selection {
+    background: var(--primary-color);
+    color: var(--white);
+}
+
+:root {
+    --primary-color: #6C5CE7;
+    --primary-dark: #5849c2;
+    --secondary-color: #00CEC9;
+    --accent-color: #FD79A8;
+    --dark-bg: #1a1a2e;
+    --light-bg: #f8f9fa;
+    --text-dark: #2d3436;
+    --text-light: #636e72;
+    --white: #ffffff;
+    --gradient: linear-gradient(135deg, #6C5CE7 0%, #a29bfe 100%);
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    --shadow-hover: 0 20px 40px rgba(108, 92, 231, 0.3);
+}
+
+body {
+    background: var(--white);
+    color: var(--text-dark);
+    line-height: 1.6;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+
+
+/* ============================================
+   NEBULA CLOUDS
+   ============================================ */
+.nebula-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.nebula {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+}
+
+.nebula-1 {
+    top: 10%;
+    left: 10%;
+    width: 60%;
+    height: 60%;
+    background: radial-gradient(ellipse at 30% 20%, 
+        rgba(108, 92, 231, 0.3) 0%, 
+        rgba(162, 155, 254, 0.15) 30%, 
+        transparent 70%);
+    animation-delay: 0s;
+}
+
+.nebula-2 {
+    top: 40%;
+    left: 40%;
+    width: 50%;
+    height: 50%;
+    background: radial-gradient(ellipse at 70% 60%, 
+        rgba(0, 206, 201, 0.25) 0%, 
+        rgba(0, 255, 255, 0.12) 30%, 
+        transparent 70%);
+    animation-delay: -7s;
+}
+
+.nebula-3 {
+    top: 60%;
+    left: 0%;
+    width: 55%;
+    height: 55%;
+    background: radial-gradient(ellipse at 50% 80%, 
+        rgba(253, 121, 168, 0.22) 0%, 
+        rgba(255, 107, 157, 0.12) 30%, 
+        transparent 70%);
+    animation-delay: -14s;
+}
+
+@keyframes nebulaFloat {
+    0%, 100% {
+        transform: translate(0, 0) scale(1) rotate(0deg);
+        opacity: 0.7;
+    }
+    25% {
+        transform: translate(30px, -20px) scale(1.1) rotate(3deg);
+        opacity: 1;
+    }
+    50% {
+        transform: translate(-20px, 30px) scale(0.95) rotate(-2deg);
+        opacity: 0.5;
+    }
+    75% {
+        transform: translate(20px, 10px) scale(1.05) rotate(1deg);
+        opacity: 0.9;
+    }
+}
+
+/* ============================================
+   STARS BACKGROUND
+   ============================================ */
+.stars-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+
+/* Enhanced Stars Background Effect with multiple layers */
+.stars-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
+}
+
+/* NEW: Multi-page Styles */
+.main-pages {
+    position: relative;
+    z-index: 10;
+    background: transparent;
+}
+
+.page {
+    display: none;
+}
+
+.page.current-page {
+    display: block;
+}
+
+.game-page {
+    background: var(--white) !important;
+    min-height: 100vh;
+    padding-top: 100px;
+    position: relative;
+}
+
+.game-page::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--white);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.page-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 40px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 20px;
+}
+
+.page-header h1 {
+    margin: 0;
+    font-size: 28px;
+    color: var(--text-dark);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.page-header h1 img {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.game-product-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+}
+
+/* ============================================
+   DESAIN TOMBOL KEMBALI (UNGU TULEN)
+   ============================================ */
+.back-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    background-color: #6C5CE7 !important; /* Warna Ungu Solid */
+    color: #ffffff !important; /* Teks Putih Mutlak */
+    border: none !important;
+    padding: 12px 25px !important;
+    border-radius: 10px !important;
+    font-weight: 700 !important;
+    font-size: 14px !important;
+    cursor: pointer !important;
+    text-decoration: none !important;
+    margin-top: 30px !important;
+    margin-bottom: 30px !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 4px 15px rgba(108, 92, 231, 0.4) !important;
+}
+
+/* Efek Hover */
+.back-btn:hover {
+    background-color: #5849c2 !important; /* Ungu lebih gelap */
+    transform: translateX(-10px) !important; /* Geser ke kiri */
+    box-shadow: 0 6px 20px rgba(108, 92, 231, 0.6) !important;
+}
+
+/* Warna Ikon di dalam tombol */
+.back-btn i {
+    color: #ffffff !important;
+    font-size: 16px !important;
+}
+/* Layer 1 - Large bright stars */
+.star-large {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #FFD700;
+}
+
+.star-large::before {
+    content: '';
+    position: absolute;
+    top: -150px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 150px;
+    background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.8));
+    border-radius: 2px;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+/* Layer 2 - Medium stars with different colors */
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #FFD700;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #FFD700, 0 0 15px #FFD700;
+}
+
+.star::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 100px;
+    background: linear-gradient(to bottom, transparent, #FFD700);
+    opacity: 0.6;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0.3;
+    }
+}
+
+/* Layer 3 - Small shooting stars */
+.shooting-star {
+    position: absolute;
+    width: 100px;
+    height: 2px;
+    background: linear-gradient(to right, transparent, #fff, #FFD700);
+    border-radius: 50%;
+    opacity: 0;
+}
+
+@keyframes shoot {
+    0% {
+        transform: translateX(-100px) translateY(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    30% {
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(100vw) translateY(100px);
+        opacity: 0;
+    }
+}
+
+/* Layer 4 - Small twinkling dots */
+.star-twinkle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 5px #fff;
+}
+
+/* Nebula cloud effect */
+.nebula {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -2;
+    background: 
+        radial-gradient(ellipse at 20% 20%, rgba(108, 92, 231, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(0, 206, 201, 0.1) 0%, transparent 50%),
+        radial-gradient(ellipse at 60% 40%, rgba(253, 121, 168, 0.08) 0%, transparent 40%);
+}
+
+/* ============================================
+   FLOATING PARTICLES FOR DEPTH
+   ============================================ */
+.particles-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+
+/* Particle base styles */
+.particle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.5;
+}
+
+/* Different particle sizes */
+.particle-small {
+    width: 2px;
+    height: 2px;
+}
+
+.particle-medium {
+    width: 4px;
+    height: 4px;
+}
+
+.particle-large {
+    width: 6px;
+    height: 6px;
+}
+
+/* Particle colors */
+.particle-white {
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.5);
+}
+
+.particle-purple {
+    background: rgba(162, 155, 254, 0.8);
+    box-shadow: 0 0 8px rgba(162, 155, 254, 0.6);
+}
+
+.particle-cyan {
+    background: rgba(0, 206, 201, 0.8);
+    box-shadow: 0 0 8px rgba(0, 206, 201, 0.6);
+}
+
+.particle-pink {
+    background: rgba(253, 121, 168, 0.8);
+    box-shadow: 0 0 8px rgba(253, 121, 168, 0.6);
+}
+
+.particle-gold {
+    background: rgba(255, 215, 0, 0.8);
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+}
+
+/* Floating animation with varied paths */
+@keyframes floatParticle {
+    0% {
+        transform: translateY(110vh) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-10vh) translateX(50px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Slower floating animation - drift left */
+@keyframes floatParticleLeft {
+    0% {
+        transform: translateY(110vh) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.8;
+    }
+    90% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-10vh) translateX(-50px) rotate(-360deg);
+        opacity: 0;
+    }
+}
+
+/* Zigzag floating animation */
+@keyframes floatParticleZigzag {
+    0% {
+        transform: translateY(110vh) translateX(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.9;
+    }
+    25% {
+        transform: translateY(80vh) translateX(30px);
+    }
+    50% {
+        transform: translateY(50vh) translateX(-30px);
+    }
+    75% {
+        transform: translateY(20vh) translateX(30px);
+    }
+    90% {
+        opacity: 0.9;
+    }
+    100% {
+        transform: translateY(-10vh) translateX(0);
+        opacity: 0;
+    }
+}
+
+/* Twinkle-pulse particle */
+@keyframes twinkleParticle {
+    0%, 100% {
+        opacity: 0.3;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
+
+/* Generate multiple floating particles with different positions, sizes, colors and animations */
+.particle:nth-child(1) { left: 5%; animation: floatParticle 15s ease-in-out infinite; animation-delay: 0s; }
+.particle:nth-child(2) { left: 10%; animation: floatParticleLeft 18s ease-in-out infinite; animation-delay: 2s; }
+.particle:nth-child(3) { left: 15%; animation: floatParticleZigzag 20s ease-in-out infinite; animation-delay: 1s; }
+.particle:nth-child(4) { left: 20%; animation: floatParticle 16s ease-in-out infinite; animation-delay: 3s; }
+.particle:nth-child(5) { left: 25%; animation: floatParticleLeft 14s ease-in-out infinite; animation-delay: 0.5s; }
+.particle:nth-child(6) { left: 30%; animation: floatParticleZigzag 17s ease-in-out infinite; animation-delay: 4s; }
+.particle:nth-child(7) { left: 35%; animation: floatParticle 19s ease-in-out infinite; animation-delay: 2.5s; }
+.particle:nth-child(8) { left: 40%; animation: floatParticleLeft 16s ease-in-out infinite; animation-delay: 1.5s; }
+.particle:nth-child(9) { left: 45%; animation: floatParticleZigzag 15s ease-in-out infinite; animation-delay: 3.5s; }
+.particle:nth-child(10) { left: 50%; animation: floatParticle 18s ease-in-out infinite; animation-delay: 0.8s; }
+.particle:nth-child(11) { left: 55%; animation: floatParticleLeft 20s ease-in-out infinite; animation-delay: 2.2s; }
+.particle:nth-child(12) { left: 60%; animation: floatParticleZigzag 16s ease-in-out infinite; animation-delay: 4.5s; }
+.particle:nth-child(13) { left: 65%; animation: floatParticle 17s ease-in-out infinite; animation-delay: 1.2s; }
+.particle:nth-child(14) { left: 70%; animation: floatParticleLeft 19s ease-in-out infinite; animation-delay: 3.2s; }
+.particle:nth-child(15) { left: 75%; animation: floatParticleZigzag 18s ease-in-out infinite; animation-delay: 0.3s; }
+.particle:nth-child(16) { left: 80%; animation: floatParticle 14s ease-in-out infinite; animation-delay: 2.8s; }
+.particle:nth-child(17) { left: 85%; animation: floatParticleLeft 16s ease-in-out infinite; animation-delay: 1.8s; }
+.particle:nth-child(18) { left: 90%; animation: floatParticleZigzag 20s ease-in-out infinite; animation-delay: 4.2s; }
+.particle:nth-child(19) { left: 95%; animation: floatParticle 15s ease-in-out infinite; animation-delay: 0.6s; }
+.particle:nth-child(20) { left: 8%; animation: floatParticleLeft 17s ease-in-out infinite; animation-delay: 3.8s; }
+.particle:nth-child(21) { left: 22%; animation: floatParticleZigzag 14s ease-in-out infinite; animation-delay: 2.1s; }
+.particle:nth-child(22) { left: 38%; animation: floatParticle 19s ease-in-out infinite; animation-delay: 1.4s; }
+.particle:nth-child(23) { left: 52%; animation: floatParticleLeft 15s ease-in-out infinite; animation-delay: 4.8s; }
+.particle:nth-child(24) { left: 68%; animation: floatParticleZigzag 16s ease-in-out infinite; animation-delay: 0.9s; }
+.particle:nth-child(25) { left: 82%; animation: floatParticle 18s ease-in-out infinite; animation-delay: 3.1s; }
+
+/* Static twinkling particles */
+.twinkle-particle {
+    position: absolute;
+}
+
+.twinkle-particle:nth-child(1) { top: 10%; left: 8%; animation-delay: 0s; }
+.twinkle-particle:nth-child(2) { top: 20%; left: 25%; animation-delay: 0.5s; }
+.twinkle-particle:nth-child(3) { top: 15%; left: 42%; animation-delay: 1s; }
+.twinkle-particle:nth-child(4) { top: 30%; left: 58%; animation-delay: 1.5s; }
+.twinkle-particle:nth-child(5) { top: 25%; left: 75%; animation-delay: 2s; }
+.twinkle-particle:nth-child(6) { top: 40%; left: 15%; animation-delay: 2.5s; }
+.twinkle-particle:nth-child(7) { top: 35%; left: 35%; animation-delay: 0.3s; }
+.twinkle-particle:nth-child(8) { top: 50%; left: 55%; animation-delay: 0.8s; }
+.twinkle-particle:nth-child(9) { top: 45%; left: 80%; animation-delay: 1.3s; }
+.twinkle-particle:nth-child(10) { top: 60%; left: 20%; animation-delay: 1.8s; }
+.twinkle-particle:nth-child(11) { top: 55%; left: 45%; animation-delay: 2.3s; }
+.twinkle-particle:nth-child(12) { top: 70%; left: 65%; animation-delay: 0.6s; }
+.twinkle-particle:nth-child(13) { top: 65%; left: 88%; animation-delay: 1.1s; }
+.twinkle-particle:nth-child(14) { top: 80%; left: 30%; animation-delay: 1.6s; }
+.twinkle-particle:nth-child(15) { top: 75%; left: 52%; animation-delay: 2.1s; }
+
+/* Generate multiple stars with different positions and speeds */
+.star:nth-child(1) { left: 5%; animation-duration: 8s; animation-delay: 0s; }
+.star:nth-child(2) { left: 15%; animation-duration: 12s; animation-delay: 1s; }
+.star:nth-child(3) { left: 25%; animation-duration: 10s; animation-delay: 2s; }
+.star:nth-child(4) { left: 35%; animation-duration: 9s; animation-delay: 0.5s; }
+.star:nth-child(5) { left: 45%; animation-duration: 11s; animation-delay: 1.5s; }
+.star:nth-child(6) { left: 55%; animation-duration: 8s; animation-delay: 2.5s; }
+.star:nth-child(7) { left: 65%; animation-duration: 13s; animation-delay: 0.8s; }
+.star:nth-child(8) { left: 75%; animation-duration: 10s; animation-delay: 1.8s; }
+.star:nth-child(9) { left: 85%; animation-duration: 9s; animation-delay: 3s; }
+.star:nth-child(10) { left: 95%; animation-duration: 12s; animation-delay: 0.3s; }
+.star:nth-child(11) { left: 10%; animation-duration: 14s; animation-delay: 4s; }
+.star:nth-child(12) { left: 30%; animation-duration: 7s; animation-delay: 2.2s; }
+.star:nth-child(13) { left: 50%; animation-duration: 11s; animation-delay: 1.2s; }
+.star:nth-child(14) { left: 70%; animation-duration: 9s; animation-delay: 3.5s; }
+.star:nth-child(15) { left: 90%; animation-duration: 10s; animation-delay: 0.7s; }
+
+/* Page Visibility Control */
+#shopPage {
+    display: block;
+}
+
+#paymentPage,
+#successPage {
+    display: none;
+}
+
+/* Header Styles */
+.header {
+    background: var(--white);
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.logo i {
+    font-size: 28px;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 500;
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--primary-color);
+}
+
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--primary-color);
+    border-radius: 2px;
+}
+
+.header-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-login,
+.btn-register {
+    padding: 10px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-login {
+    color: var(--primary-color);
+    background: transparent;
+    border: 2px solid var(--primary-color);
+}
+
+.btn-login:hover {
+    background: var(--primary-color);
+    color: var(--white);
+}
+
+.btn-register {
+    background: var(--gradient);
+    color: var(--white);
+    border: none;
+}
+
+.btn-register:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+/* Styling Modal / Pop-up */
+.modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+.modal-content {
+    background: var(--dark-bg, #fff); /* Menyesuaikan tema web Anda */
+    color: var(--text-dark, #333);
+    padding: 30px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 400px;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+.close-btn {
+    position: absolute;
+    top: 15px; right: 20px;
+    font-size: 24px;
+    cursor: pointer;
+    color: gray;
+}
+.form-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+.mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: var(--text-dark);
+    cursor: pointer;
+}
+
+/* Hero Section */
+.hero {
+    background: var(--gradient);
+    padding: 60px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 50%);
+    animation: heroPulse 15s infinite linear;
+}
+
+@keyframes heroPulse {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.hero h1 {
+    color: var(--white);
+    font-size: 42px;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.hero p {
+    color: rgba(255,255,255,0.9);
+    font-size: 18px;
+}
+
+/* Section Styles */
+.section-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 50px 20px;
+}
+
+.section-title {
+    font-size: 28px;
+    color: var(--text-dark);
+    margin-bottom: 30px;
+    text-align: center;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: var(--gradient);
+    margin: 15px auto 0;
+    border-radius: 2px;
+}
+
+/* Game Section */
+.game-section {
+    background: var(--white);
+    padding: 30px 0;
+}
+
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.game-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: var(--light-bg);
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.game-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.game-card.active {
+    border-color: var(--primary-color);
+    background: rgba(108, 92, 231, 0.05);
+}
+
+.game-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--light-bg);
+    border: 4px solid #e0e0e0;
+    overflow: hidden;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+.game-icon img {
+    width: 68px;
+    height: 68px;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+.game-info h3 {
+    font-size: 16px;
+    color: var(--text-dark);
+    margin-bottom: 5px;
+}
+
+.game-info p {
+    font-size: 13px;
+    color: var(--text-light);
+}
+
+/* Product Section */
+.product-section {
+    background: var(--light-bg);
+}
+
+.account-form {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    margin-bottom: 30px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.1);
+}
+
+.form-group input::placeholder {
+    color: #999;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 10px;
+}
+
+.product-card {
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+    position: relative;
+    cursor: pointer;
+}
+
+.product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+}
+
+.product-card.popular {
+    border: 2px solid var(--accent-color);
+}
+
+.badge {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: var(--accent-color);
+    color: var(--white);
+    padding: 2px 6px;
+    border-radius: 8px;
+    font-size: 9px;
+    font-weight: 700;
+    z-index: 1;
+}
+
+.product-image {
+    background: var(--gradient);
+    padding: 15px;
+    text-align: center;
+}
+
+.product-image i {
+    font-size: 24px;
+    color: var(--white);
+    opacity: 0.9;
+}
+
+.product-details {
+    padding: 10px;
+    text-align: center;
+}
+
+.product-details h3 {
+    font-size: 12px;
+    color: var(--text-dark);
+    margin-bottom: 2px;
+}
+
+.product-desc {
+    font-size: 9px;
+    color: var(--text-light);
+    margin-bottom: 5px;
+}
+
+.product-price {
+    margin-bottom: 8px;
+}
+
+.price {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--primary-color);
+    display: block;
+}
+
+.original-price {
+    font-size: 9px;
+    color: var(--text-light);
+    text-decoration: line-through;
+}
+
+.btn-buy {
+    width: 100%;
+    padding: 8px;
+    background: var(--gradient);
+    color: var(--white);
+    border: none;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-buy:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+/* Promo Section */
+.promo-section {
+    background: var(--dark-bg);
+    padding: 50px 0;
+}
+
+.promo-banner {
+    background: var(--gradient);
+    border-radius: 20px;
+    padding: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+.promo-banner::before {
+    content: '';
+    position: absolute;
+    top: -30%;
+    right: -10%;
+    width: 300px;
+    height: 300px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+}
+
+.promo-content {
+    position: relative;
+    z-index: 1;
+}
+
+.promo-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    color: var(--white);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.promo-content h2 {
+    color: var(--white);
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.promo-content p {
+    color: rgba(255,255,255,0.9);
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.btn-promo {
+    display: inline-block;
+    background: var(--white);
+    color: var(--primary-color);
+    padding: 12px 30px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-promo:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.promo-image {
+    position: relative;
+    z-index: 1;
+}
+
+.promo-image i {
+    font-size: 120px;
+    color: rgba(255,255,255,0.3);
+}
+
+/* Features Section */
+.features-section {
+    background: var(--white);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.feature-item {
+    text-align: center;
+    padding: 30px;
+}
+
+.feature-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--gradient);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+}
+
+.feature-icon i {
+    font-size: 32px;
+    color: var(--white);
+}
+
+.feature-item h3 {
+    font-size: 18px;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+}
+
+.feature-item p {
+    font-size: 14px;
+    color: var(--text-light);
+}
+
+/* ============================================
+   PAYMENT PAGE STYLES
+   ============================================ */
+
+.payment-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    padding: 30px 20px 50px;
+}
+
+.payment-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.payment-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.back-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateX(-5px);
+}
+
+.payment-header h1 {
+    color: var(--white);
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.payment-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.payment-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: var(--shadow);
+}
+
+.order-summary {
+    grid-column: 1 / -1;
+}
+
+.payment-card h2 {
+    font-size: 18px;
+    color: var(--text-dark);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.payment-card h2 i {
+    color: var(--primary-color);
+}
+
+.order-details {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.order-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.order-row span:first-child {
+    color: var(--text-light);
+    font-size: 14px;
+}
+
+.order-row span:last-child {
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+.order-row.total {
+    border-bottom: none;
+    padding-top: 10px;
+    margin-top: 10px;
+    border-top: 2px solid var(--primary-color);
+}
+
+.order-row.total span:first-child {
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.order-row.total span:last-child {
+    color: var(--primary-color);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.payment-methods {
+    grid-column: 1;
+}
+
+.payment-group {
+    margin-bottom: 25px;
+}
+
+.payment-group:last-child {
+    margin-bottom: 0;
+}
+
+.payment-group h3 {
+    font-size: 14px;
+    color: var(--text-light);
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.payment-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.payment-option {
+    position: relative;
+    cursor: pointer;
+}
+
+.payment-option input {
+    position: absolute;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+.option-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px;
+    background: var(--light-bg);
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.payment-option input:checked + .option-content {
+    border-color: var(--primary-color);
+    background: rgba(108, 92, 231, 0.05);
+}
+
+.option-content i {
+    font-size: 20px;
+    color: var(--primary-color);
+}
+
+.option-content span {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+.payment-instructions {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.instruction-content {
+    background: var(--light-bg);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.instruction-content h4 {
+    font-size: 16px;
+    color: var(--text-dark);
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.instruction-content h4 i {
+    color: var(--secondary-color);
+}
+
+.instruction-content ol {
+    padding-left: 20px;
+}
+
+.instruction-content li {
+    font-size: 14px;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+.instruction-content li:last-child {
+    margin-bottom: 0;
+}
+
+.payment-note {
+    margin-top: 15px;
+    padding: 12px;
+    background: rgba(108, 92, 231, 0.1);
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-confirm-payment {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 18px;
+    background: var(--gradient);
+    color: var(--white);
+    border: none;
+    border-radius: 15px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.btn-confirm-payment:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+}
+
+/* ============================================
+   SUCCESS PAGE STYLES
+   ============================================ */
+
+.success-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+}
+
+.success-container {
+    background: var(--white);
+    border-radius: 30px;
+    padding: 50px;
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+    animation: successPop 0.5s ease;
+}
+
+@keyframes successPop {
+    0% {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.success-icon {
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 30px;
+    animation: successPulse 2s infinite;
+}
+
+@keyframes successPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(0, 184, 148, 0.4);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 20px rgba(0, 184, 148, 0);
+    }
+}
+
+.success-icon i {
+    font-size: 60px;
+    color: var(--white);
+}
+
+.success-container h1 {
+    font-size: 28px;
+    color: var(--text-dark);
+    margin-bottom: 15px;
+}
+
+.success-message {
+    font-size: 15px;
+    color: var(--text-light);
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.success-details {
+    background: var(--light-bg);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-row span:first-child {
+    color: var(--text-light);
+    font-size: 14px;
+}
+
+.detail-row span:last-child {
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.success-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-primary,
+.btn-secondary {
+    flex: 1;
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: var(--gradient);
+    color: var(--white);
+    border: none;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.btn-secondary {
+    background: var(--white);
+    color: #25D366;
+    border: 2px solid #25D366;
+}
+
+.btn-secondary:hover {
+    background: #25D366;
+    color: var(--white);
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+
+.footer {
+    background: var(--dark-bg);
+    color: var(--white);
+    padding: 60px 0 20px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 20px;
+}
+
+.footer-logo i {
+    color: var(--primary-color);
+}
+
+.footer-col p {
+    color: rgba(255,255,255,0.7);
+    font-size: 14px;
+    margin-bottom: 20px;
+    line-height: 1.8;
+}
+
+.social-links {
+    display: flex;
+    gap: 15px;
+}
+
+.social-links a {
+    width: 40px;
+    height: 40px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+    background: var(--primary-color);
+    transform: translateY(-3px);
+}
+
+.footer-col h4 {
+    font-size: 18px;
+    margin-bottom: 20px;
+    color: var(--white);
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 12px;
+}
+
+.footer-col ul li a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.footer-col ul li a:hover {
+    color: var(--primary-color);
+}
+
+.footer-col ul li a i {
+    margin-right: 10px;
+    color: var(--primary-color);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 20px;
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: rgba(255,255,255,0.5);
+    font-size: 14px;
+}
+
+/* ============================================
+   RESPONSIVE STYLES
+   ============================================ */
+
+@media (max-width: 992px) {
+    .nav-menu {
+        display: none;
+    }
+    
+    .header-actions {
+        display: none;
+    }
+    
+    .mobile-menu-btn {
+        display: block;
+    }
+    
+    .hero h1 {
+        font-size: 32px;
+    }
+    
+    .promo-banner {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px;
+    }
+    
+    .promo-image {
+        margin-top: 30px;
+    }
+    
+    .promo-image i {
+        font-size: 80px;
+    }
+    
+    .payment-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .payment-methods,
+    .payment-instructions {
+        grid-column: 1;
+    }
+    
+    .payment-instructions {
+        grid-row: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .section-container {
+        padding: 30px 15px;
+    }
+    
+    .section-title {
+        font-size: 24px;
+    }
+    
+    .game-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 15px;
+    }
+    
+    .promo-content h2 {
+        font-size: 24px;
+    }
+    
+    .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .social-links {
+        justify-content: center;
+    }
+    
+    .payment-options {
+        grid-template-columns: 1fr;
+    }
+    
+    .success-container {
+        padding: 30px;
+    }
+    
+    .success-actions {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        padding: 40px 15px;
+    }
+    
+    .hero h1 {
+        font-size: 26px;
+    }
+    
+    .hero p {
+        font-size: 16px;
+    }
+    
+    .account-form {
+        padding: 20px;
+    }
+    
+    .product-card {
+        margin: 0 5px;
+    }
+    
+    .product-image {
+        padding: 30px;
+    }
+    
+    .product-image i {
+        font-size: 40px;
+    }
+}
+
+/* ============================================
+   MODAL STYLES
+   ============================================ */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.modal.show {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 40px;
+    width: 100%;
+    max-width: 450px;
+    position: relative;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+    animation: slideIn 0.3s ease;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--light-bg);
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    color: var(--text-light);
+    font-size: 16px;
+}
+
+.modal-close:hover {
+    background: var(--primary-color);
+    color: var(--white);
+    transform: rotate(90deg);
+}
+
+.modal-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.modal-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--gradient);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(108, 92, 231, 0.4);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 15px rgba(108, 92, 231, 0);
+    }
+}
+
+.modal-icon i {
+    font-size: 36px;
+    color: var(--white);
+}
+
+.modal-header h2 {
+    font-size: 24px;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.modal-header p {
+    font-size: 14px;
+    color: var(--text-light);
+}
+
+.modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.modal-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.modal-form .form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.modal-form .form-group input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.modal-form .form-group input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.1);
+}
+
+.modal-form .form-group input::placeholder {
+    color: #999;
+}
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+}
+
+.remember-me,
+.terms-condition {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    color: var(--text-light);
+}
+
+.remember-me input,
+.terms-condition input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary-color);
+    cursor: pointer;
+}
+
+.terms-condition a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.terms-condition a:hover {
+    text-decoration: underline;
+}
+
+.forgot-password {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 16px;
+    background: var(--gradient);
+    color: var(--white);
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.btn-submit:active {
+    transform: translateY(0);
+}
+
+.modal-footer {
+    text-align: center;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.modal-footer p {
+    font-size: 14px;
+    color: var(--text-light);
+}
+
+.modal-footer a {
+    color: var(--primary-color);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.modal-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive Modal */
+@media (max-width: 480px) {
+    .modal-content {
+        margin: 20px;
+        padding: 30px 20px;
+    }
+    
+    .modal-icon {
+        width: 70px;
+        height: 70px;
+    }
+    
+    .modal-icon i {
+        font-size: 30px;
+    }
+    
+    .modal-header h2 {
+        font-size: 20px;
+    }
+    
+    .form-options {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+    }
+/* ============================================
+   FITUR TAMBAHAN (SEARCH, WA, HOVER CARD)
+   ============================================ */
+
+/* Animasi Sorotan Kartu Game (Hover) */
+.game-card {
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 2px solid transparent;
+}
+
+.game-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    border: 2px solid var(--secondary-color);
+    box-shadow: 0 15px 30px rgba(0, 206, 201, 0.3);
+    z-index: 2;
+}
+
+.game-card:hover .game-icon img {
+    transform: rotate(15deg) scale(1.1);
+    transition: transform 0.3s ease;
+}
+
+/* Kolom Pencarian (Search Bar) Fokus */
+#searchGame:focus {
+    box-shadow: 0 0 15px rgba(108, 92, 231, 0.5) !important;
+    transform: scale(1.02);
+}
+
+/* WhatsApp Float Button */
+.float-wa {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 30px;
+    right: 30px;
+    background-color: #25d366;
+    color: #FFF;
+    border-radius: 50px;
+    text-align: center;
+    font-size: 35px;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+    z-index: 100;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+}
+
+.float-wa:hover {
+    transform: scale(1.15) translateY(-5px);
+    box-shadow: 0 15px 25px rgba(37, 211, 102, 0.5);
+    color: #FFF;
+}
+}
+/* ============================================
+   FITUR TAMBAHAN (SEARCH, WA, HOVER CARD)
+   ============================================ */
+
+/* Animasi Sorotan Kartu Game (Hover) */
+.game-card {
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 2px solid transparent;
+}
+
+.game-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    border: 2px solid var(--secondary-color);
+    box-shadow: 0 15px 30px rgba(0, 206, 201, 0.3);
+    z-index: 2;
+}
+
+.game-card:hover .game-icon img {
+    transform: rotate(15deg) scale(1.1);
+    transition: transform 0.3s ease;
+}
+
+/* Kolom Pencarian (Search Bar) Fokus */
+#searchGame:focus {
+    box-shadow: 0 0 15px rgba(108, 92, 231, 0.5) !important;
+    transform: scale(1.02);
+}
+
+/* WhatsApp Float Button */
+.float-wa {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 30px;
+    right: 30px;
+    background-color: #25d366;
+    color: #FFF;
+    border-radius: 50px;
+    text-align: center;
+    font-size: 35px;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+    z-index: 100;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+}
+
+.float-wa:hover {
+    transform: scale(1.15) translateY(-5px);
+    box-shadow: 0 15px 25px rgba(37, 211, 102, 0.5);
+    color: #FFF;
+}
+
+/* ============================================
+   DESAIN KARTU NOMINAL (CLEAN & MINIMALIST)
+   ============================================ */
+.products-grid {
+    display: grid;
+    /* Ukuran kartu sedikit disesuaikan agar rapi */
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.product-card {
+    position: relative;
+    background: #ffffff; /* Latar putih bersih */
+    border: 2px solid #e0e6ed; /* Border abu-abu sangat tipis */
+    padding: 20px 10px;
+    border-radius: 16px; /* Sudut halus */
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04); /* Bayangan super lembut */
+}
+
+/* Efek saat mouse diarahkan (Hover) */
+.product-card:hover {
+    border-color: #b2bec3;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* Efek saat produk DIPILIH (Active/Selected) */
+.product-card.selected {
+    background: rgba(108, 92, 231, 0.05); /* Ungu sangat tipis */
+    border-color: var(--primary-color); /* Border ungu tegas */
+    box-shadow: 0 6px 20px rgba(108, 92, 231, 0.15);
+}
+
+/* Ikon Centang (Sembunyi secara default, muncul saat dipilih) */
+.check-icon {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    color: var(--primary-color);
+    font-size: 18px;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.product-card.selected .check-icon {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Ikon di dalam kartu */
+.product-icon {
+    font-size: 26px;
+    color: #a4b0be; /* Abu-abu kalem */
+    margin-bottom: 2px;
+    transition: all 0.3s ease;
+}
+
+.product-card:hover .product-icon,
+.product-card.selected .product-icon {
+    color: var(--primary-color);
+    transform: scale(1.1);
+}
+
+/* Teks Nominal & Harga (Lebih Rapi tanpa Text-Shadow) */
+.product-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.product-name {
+    font-weight: 700;
+    font-size: 14px;
+    color: #2f3542; /* Abu-abu kehitaman (lebih nyaman dibaca) */
+}
+
+.product-price {
+    color: var(--primary-color); /* Menggunakan warna tema utama */
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Desain Pita (Badge) */
+.product-badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-bottom-left-radius: 12px;
+    color: white;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+.badge-hot { background: #ff4757; }
+.badge-popular { background: #00CEC9; }
+.badge-sultan { background: #f1c40f; color: #2d3436; }
+/* Animasi Ikon Centang (Muncul hanya saat dipilih) */
+.check-icon {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    color: var(--primary-color);
+    font-size: 18px;
+    opacity: 0;
+    transition: all 0.3s ease;
+    transform: scale(0);
+}
+.product-card.selected .check-icon {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* ============================================ */
+/* ANIMASI & INTERAKSI VISUAL (MICRO-INTERACTIONS) */
+/* ============================================ */
+
+/* 1. Animasi Transisi Halaman (Fade In Halus) */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.current-page {
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+/* 2. Efek Hover pada Kartu Game & Produk (Melayang) */
+.game-card, .product-card {
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); /* Transisi lebih mulus */
+    position: relative; /* Penting untuk posisi ikon centang */
+}
+
+.game-card:hover, .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(108, 92, 231, 0.2);
+}
+
+/* 3. Efek Kartu Produk Terpilih (Selected) */
+.product-card.selected {
+    border: 2px solid var(--primary-color) !important;
+    background: rgba(108, 92, 231, 0.05) !important;
+    transform: scale(1.03); /* Sedikit membesar saat dipilih */
+    box-shadow: 0 8px 20px rgba(108, 92, 231, 0.3);
+}
+
+/* 4. Animasi Centang Memantul (Bouncy Pop-up) */
+.product-card .check-icon {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: var(--primary-color);
+    font-size: 22px;
+    opacity: 0;
+    transform: scale(0);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Efek memantul */
+}
+
+/* Centang akan muncul hanya saat kartu memiliki class 'selected' */
+.product-card.selected .check-icon {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* ============================================ */
+/* RESPONSIVITAS MOBILE & PERBAIKAN TOTAL GRID */
+/* ============================================ */
+/* ============================================ */
+/* RESPONSIVITAS MOBILE & PERBAIKAN TOTAL GRID */
+/* ============================================ */
+@media (max-width: 768px) {
+    /* 1. Pengaturan Body & Layout Utama di HP */
+    body {
+        padding-bottom: 90px; /* Ruang agar tidak tertutup menu bawah */
+    }
+
+    .nav-menu, .mobile-menu-btn { 
+        display: none !important; 
+    }
+
+    /* ======================================== */
+    /* 2. DUPLIKASI LAYOUT GAME CARD SEPERTI CONTOH (image_97693b.jpg)*/
+    /* ======================================== */
+    .games-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important; /* Menjadi 3 Kolom Kompak */
+        gap: 12px !important;
+        padding: 5px !important;
+    }
+
+    .game-card {
+        display: flex !important;
+        flex-direction: column !important; /* Susun Ikon di Atas, Teks di Bawah */
+        align-items: center !important;
+        justify-content: flex-start !important;
+        text-align: center !important;
+        padding: 15px 8px !important; /* Padding kompak agar muat */
+        border-radius: 12px !important;
+        height: auto !important;
+    }
+
+    /* Penyesuaian Ikon/Gambar Game (Meniru contoh) */
+    .game-card i, .game-card img {
+        font-size: 32px !important; /* Jika pakai ikon (font-awesome) */
+        width: 45px !important;     /* Jika pakai gambar PNG/JPG */
+        height: 45px !important;
+        margin-bottom: 8px !important;
+        margin-right: 0 !important; /* Menghapus jarak samping bawaan desktop */
+        object-fit: cover;
+        border-radius: 10px;
+        color: var(--primary-color) !important;
+    }
+
+    .game-card h3 {
+        font-size: 11px !important;
+        font-weight: 700 !important;
+        margin: 0 !important;
+        line-height: 1.2 !important;
+        width: 100%;
+        color: #1e293b;
+    }
+
+    /* Sembunyikan deskripsi tambahan agar kotak tetap mungil */
+    .game-card p {
+        display: none !important;
+    }
+
+    /* 3. Menampilkan ID Akun di HP (2 Kolom Hemat Ruang) */
+    .account-section .account-grid {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 10px !important;
+    }
+    
+    .account-section h3 {
+        font-size: 14px !important;
+        margin-bottom: 10px !important;
+    }
+
+    /* ======================================== */
+    /* 4. PERBAIKAN GRID NOMINAL: IKON TIDAK TERPOTONG (Dari langkah sebelumnya) */
+    /* ======================================== */
+    .products-grid, #dynamicPrimaryGrid, #dynamicSecondaryGrid {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 12px !important; /* Jarak sedikit diperlebar agar bernapas */
+        padding: 10px !important;
+    }
+
+    /* REDESAIN KARTU PRODUK AGAR MENJADI KOTAK RINGKAS DAN FLEKSIBEL */
+    .product-card {
+        height: auto !important; /* Beri tinggi fleksibel */
+        display: flex !important;
+        flex-direction: column !important; /* Susun ke bawah */
+        align-items: center !important;
+        justify-content: flex-start !important; /* Mulai dari atas */
+        text-align: center !important;
+        padding: 12px 8px !important;
+        border-radius: 12px !important;
+        border: 2px solid #e2e8f0; /* Garis batas tipis */
+        background: #ffffff;
+        position: relative;
+    }
+
+    /* Ikon VIP besar yang dobel tetap dimatikan */
+    .product-card .check-icon {
+        top: 6px !important;
+        right: 6px !important;
+        font-size: 18px !important;
+    }
+
+    /* === PERBAIKAN UTAMA IKON TERPOTONG === */
+    /* Pastikan kontainer ikon memiliki tinggi yang pas */
+    .product-card .product-icon {
+        font-size: 28px !important; /* Ukuran ikon pas */
+        color: var(--primary-color) !important;
+        margin-bottom: 8px !important; /* Spacing di bawah ikon */
+        display: flex !important; /* Gunakan flex untuk centering internal */
+        align-items: center !important; /* Centering vertikal */
+        justify-content: center !important; /* Centering horizontal */
+        height: 35px !important; /* Berikan tinggi pasti agar tidak terpotong */
+        width: 100% !important;
+    }
+
+    /* Atur Nama Produk (Contoh: "3 DM") */
+    .product-card .product-details {
+        margin: 0 !important;
+        width: 100% !important; /* Details span card width */
+    }
+    
+    .product-card .product-name {
+        font-size: 11px !important; /* Teks dikecilkan agar muat */
+        font-weight: 700 !important;
+        color: #1e293b;
+        display: block !important;
+        margin-bottom: 2px !important;
+        line-height: 1.2 !important;
+    }
+
+    /* Atur Harga (Kecil di paling bawah) */
+    .product-card .product-price {
+        font-size: 9px !important;
+        font-weight: 500 !important;
+        color: #64748b;
+        display: block !important;
+    }
+
+    /* Matikan badge "Sultan/Hot" agar tidak menumpuk di kotak kecil */
+    .product-card .product-badge { display: none !important; }
+
+    /* 5. Tombol Lanjut Bayar Disesuaikan Untuk HP */
+    #btnLanjutBayar {
+        bottom: 85px !important; 
+        width: 90% !important;   
+        padding: 12px 20px !important;
+        font-size: 14px !important;
+    }
+}
+
+/* ============================================ */
+/* DESAIN BOTTOM NAVIGATION BAR (Menu Bawah) */
+/* ============================================ */
+.mobile-bottom-nav {
+    display: none; /* Sembunyikan saat dibuka di Laptop/PC */
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: var(--white, #ffffff);
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.08);
+    z-index: 1000;
+    justify-content: space-around;
+    padding: 12px 0 10px 0;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+}
+
+/* Munculkan Bottom Nav HANYA saat di HP */
+@media (max-width: 768px) {
+    .mobile-bottom-nav { display: flex; }
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #a4b0be;
+    font-size: 11px;
+    font-weight: 600;
+    gap: 5px;
+    transition: 0.3s;
+}
+
+.nav-item i {
+    font-size: 20px;
+}
+
+.nav-item.active, .nav-item:hover {
+    color: var(--primary-color, #6C5CE7);
+    transform: translateY(-3px);
+}
+
+/* ======================================================= */
+/* PAKSA LAYOUT GAME BERANDA JADI 3 KOLOM DI HP (MOBILE)   */
+/* ======================================================= */
+@media (max-width: 768px) {
+    /* 1. Targetkan .game-grid (Tanpa huruf 's') */
+    .game-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important; /* Paksa 3 kolom */
+        gap: 10px !important;
+        padding: 5px !important;
+    }
+
+    /* 2. Ubah kartu menjadi vertikal */
+    .game-card {
+        display: flex !important;
+        flex-direction: column !important; 
+        align-items: center !important;
+        justify-content: flex-start !important;
+        text-align: center !important;
+        padding: 12px 5px !important;
+        border-radius: 12px !important;
+        height: auto !important;
+        width: 100% !important;
+        gap: 8px !important; /* Jarak antara ikon dan teks */
+    }
+
+    /* 3. Atur bungkus gambar (game-icon) */
+    .game-card .game-icon {
+        margin: 0 !important;
+        display: flex !important;
+        justify-content: center !important;
+    }
+
+    .game-card .game-icon img {
+        width: 45px !important;
+        height: 45px !important;
+        object-fit: cover !important;
+        border-radius: 10px !important;
+    }
+
+    /* 4. Atur teks (game-info) */
+    .game-card .game-info {
+        margin: 0 !important;
+        width: 100% !important;
+    }
+
+    .game-card .game-info h3 {
+        font-size: 11px !important;
+        font-weight: 700 !important;
+        margin: 0 !important;
+        line-height: 1.2 !important;
+        color: #1e293b !important;
+    }
+
+    /* Sembunyikan teks deskripsi tambahan agar kotak tetap ringkas */
+    .game-card .game-info p {
+        display: none !important; 
+    }
+}
+
